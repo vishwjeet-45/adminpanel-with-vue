@@ -1,6 +1,17 @@
 <template>
-  <aside class="w-64 bg-white h-screen border-r border-gray-200 fixed z-20">
+  <aside  :class="[
+        'bg-white h-screen border-r border-gray-200 fixed z-20 transition-all duration-300',
+        isCollapsed ? 'w-16' : 'w-64'
+    ]"
+>
     <div class="overflow-y-auto h-full px-3 py-4">
+        <div class="flex shrink-0 items-center">
+            <Link :href="route('dashboard')">
+                <ApplicationLogo
+                    class="block h-9 w-auto fill-current text-gray-800"
+                />
+            </Link>
+        </div>
       <nav>
         <ul class="space-y-1">
 
@@ -40,7 +51,7 @@
                       :href="sub.link"
                       class="flex items-center gap-3 pl-6 pr-4 py-2 rounded-lg text-sm text-gray-600 transition"
                       :class="sub.is_active
-                        ? 'bg-blue-50 text-blue-600 font-semibold'
+                        ? 'bg-[rgb(223,247,182)] text-blue-600 font-semibold'
                         : 'hover:bg-gray-50 hover:text-gray-800'"
                     >
                       <i class="ri-arrow-right-s-line text-lg"></i>
@@ -56,8 +67,8 @@
                   :href="menu.link"
                   class="w-full flex items-center gap-3 px-4 py-2 text-gray-700 rounded-lg transition"
                   :class="menu.is_active
-                    ? 'bg-blue-600 text-white font-semibold shadow-md'
-                    : 'hover:bg-gray-100 font-medium'"
+                    ? 'bg-[rgb(208,243,149)] text-dark font-semibold shadow-md'
+                    : 'hover:bg-[rgb(248,255,236)] font-medium'"
                 >
                   <span v-html="menu.icon"
                     class="text-xl"
@@ -80,6 +91,9 @@
 <script setup>
 import { Link } from "@inertiajs/vue3";
 import { ref, watch, computed } from "vue";
+import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+
+
 
 const props = defineProps({
   // The structure of menuItems is expected to be:
@@ -134,4 +148,13 @@ computed(() => {
         }
     });
 });
+
+const isCollapsed = ref(false);
+
+function handleSidebarToggle(value) {
+    console.log(value);
+    isCollapsed.value = value;
+}
 </script>
+
+

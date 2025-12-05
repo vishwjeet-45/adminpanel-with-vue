@@ -17,6 +17,7 @@ import Sidebar from "@/Components/Sidebar.vue";
 import Header from "@/Components/Header.vue";
 import { usePage } from "@inertiajs/vue3";
 
+
 const page = usePage();
 // Assuming `sidebar_menu_links` is an array of menu objects
 const menu = page.props.sidebar_menu_links;

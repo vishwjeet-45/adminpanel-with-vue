@@ -12,6 +12,25 @@ const showingNavigationDropdown = ref(false);
 
 const page = usePage();
 
+// state for sidebar toggle
+// const isCollapsed = ref(false)
+
+// function toggleSidebar() {
+//     console.log(isCollapsed);
+//     isCollapsed.value = !isCollapsed.value
+// }
+
+const isCollapsed = ref(false);
+
+const emit = defineEmits(['toggle']);
+
+function toggleSidebar() {
+    isCollapsed.value = !isCollapsed.value;
+    emit('toggle', isCollapsed.value);
+}
+
+
+
 // The rest of the template remains the same as provided:
 // (Your original <template> block for the header goes here)
 </script>
@@ -21,22 +40,35 @@ const page = usePage();
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="flex h-16 justify-between">
                 <div class="flex">
-                    <div class="flex shrink-0 items-center">
+
+                    <button
+                        @click="toggleSidebar"
+                        class="p-2 rounded-md text-gray-600 hover:bg-gray-100"
+                    >
+                        <!-- Icon (hamburger menu) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 5.25h16.5M3.75 12h16.5m-16.5 6.75h16.5" />
+                        </svg>
+                    </button>
+
+                    <!-- <div class="flex shrink-0 items-center">
                         <Link :href="route('dashboard')">
                             <ApplicationLogo
                                 class="block h-9 w-auto fill-current text-gray-800"
                             />
                         </Link>
-                    </div>
+                    </div> -->
 
-                    <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <!-- <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                         <NavLink
                             :href="route('dashboard')"
                             :active="route().current('dashboard')"
                         >
                             Dashboard
                         </NavLink>
-                    </div>
+                    </div> -->
                 </div>
 
                 <div class="hidden sm:ms-6 sm:flex sm:items-center">
