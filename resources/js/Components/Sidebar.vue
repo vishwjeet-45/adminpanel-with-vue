@@ -1,12 +1,8 @@
 <template>
-  <aside  :class="[
-        'bg-white h-screen border-r border-gray-200 fixed z-20 transition-all duration-300',
-        isCollapsed ? 'w-16' : 'w-64'
-    ]"
->
+
     <div class="overflow-y-auto h-full px-3 py-4">
         <div class="flex shrink-0 items-center">
-            <Link :href="route('dashboard')">
+            <Link :href="route('dashboard')" class="pl-5 ml-1 mb-3">
                 <ApplicationLogo
                     class="block h-9 w-auto fill-current text-gray-800"
                 />
@@ -74,7 +70,7 @@
                     class="text-xl"
                     :class="menu.is_active ? 'text-white' : 'text-blue-500'">
                   </span>
-                  <span>{{ menu.title }}</span>
+                  <span v-show="props.isCollapsed">{{ menu.title }}</span>
                 </Link>
               </template>
 
@@ -85,7 +81,6 @@
         </ul>
       </nav>
     </div>
-  </aside>
 </template>
 
 <script setup>
@@ -103,11 +98,16 @@ const props = defineProps({
     required: true,
     default: () => [],
   },
+    isCollapsed: {
+    type: Boolean,
+    default: false
+  }
 });
 
 // Create a reactive, deep copy of the prop to manage the 'open' state internally
 // This prevents the "Avoid mutating a prop directly" warning
 const localMenuItems = ref(JSON.parse(JSON.stringify(props.menuItems)));
+
 
 // Watch for external changes to the prop and update the local state
 watch(

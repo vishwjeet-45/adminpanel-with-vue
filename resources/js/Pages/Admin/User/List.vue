@@ -27,6 +27,15 @@
         />
       </div>
 
+
+        <DynamicFormModal
+            :show="modalOpen"
+            :title="'Edit User'"
+            :fields="userFields"
+            :model="selectedUser"
+            :updateUrl="updateUrl"
+            @close="modalOpen = false"
+        />
       <!-- USER TABLE -->
       <div class="overflow-x-auto rounded-lg border">
         <table class="w-full text-sm">
@@ -68,12 +77,12 @@
 
 
               <td class="px-4 py-2 text-right space-x-2">
-                <Link
-                  :href="`/admin/users/${user.id}/edit`"
-                  class="px-3 py-1 bg-yellow-400 hover:bg-yellow-500 text-white rounded"
+                 <button
+                @click="openEdit(user)"
+                class="px-3 py-1 bg-yellow-500 text-white rounded"
                 >
-                  Edit
-                </Link>
+                Edit
+                </button>
 
                 <button
                   @click="deleteUser(user.id)"
@@ -117,6 +126,8 @@
   >
     {{ flashMessage }}
   </div>
+
+
 </template>
 
 
@@ -130,6 +141,7 @@ import { Link, router } from "@inertiajs/vue3";
 import AppLayout from "@/Layouts/AppLayout.vue";
 import { ref, watch } from "vue";
 import { usePage } from "@inertiajs/vue3";
+import { computed } from "vue";
 
 
 const page = usePage();
@@ -174,6 +186,35 @@ const toggleStatus = (id) => {
   router.post(`/admin/users/${id}/toggle-status`, {}, { preserveScroll: true });
 };
 
+import DynamicFormModal from "@/Components/DynamicFormModal.vue";
+
+
+const modalOpen = ref(false);
+const selectedUser = ref({});
+
+// DYNAMIC FIELDS FOR USERS
+const userFields = {
+  name: { type: "text", label: "Name" },
+  email: { type: "email", label: "Email" },
+  status: {
+    type: "select",
+    label: "Status",
+    options: [
+      { label: "Active", value: "active" },
+      { label: "Inactive", value: "inactive" }
+    ]
+  }
+};
+
+function openEdit(user) {
+  selectedUser.value = { ...user };
+  modalOpen.value = true;
+}
+
+const updateUrl = computed(() => {
+    if (!selectedUser.value.id) return "";
+    return route("users.update", selectedUser.value.id);
+});
 </script>
 
     <style>
